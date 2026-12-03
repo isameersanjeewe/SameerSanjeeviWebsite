@@ -33,4 +33,28 @@ document.addEventListener('DOMContentLoaded', () => {
       try { localStorage.setItem('theme', next); } catch (e) { /* storage unavailable: theme still applies for this visit */ }
     });
   }
+
+  // Analytics (Umami, cookie-free): record which sections a visitor actually scrolls to,
+  // once per section per page view. Waits for the Umami script; does nothing if it is blocked.
+  const startSectionTracking = () => {
+    if (!('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        window.umami.track('Section viewed', { section: entry.target.id });
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.35 });
+    document.querySelectorAll('main section[id]').forEach((el) => observer.observe(el));
+  };
+  let tries = 0;
+  const waitForUmami = setInterval(() => {
+    tries += 1;
+    if (window.umami && typeof window.umami.track === 'function') {
+      clearInterval(waitForUmami);
+      startSectionTracking();
+    } else if (tries > 30) {
+      clearInterval(waitForUmami);
+    }
+  }, 300);
 });
