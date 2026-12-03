@@ -32,3 +32,10 @@ CNAME                          custom domain
 - **Resume:** replace `assets/Sameer_Sanjeevi_Resume.pdf` and keep the filename so existing links keep working.
 - **Local preview:** `python3 -m http.server` in this folder, then open http://localhost:8000.
 - **Copy rules:** short, direct, metric-backed. No em dashes.
+
+## Analytics
+Umami Cloud (free Hobby plan, cookie-free): dashboard at https://cloud.umami.is.
+- Page views are automatic. The script only counts visits on `sameersanjeevi.me` (`data-domains`).
+- Click events come from `data-umami-event` attributes in `index.html` (e.g. "Resume opened", with `from` = nav/hero/contact).
+- "Section viewed" events (`section` = about, work, projects, skills, personality, contact) fire from `js/script.js`
+  once per section per page view, showing which parts of the page people actually reach.
