@@ -59,6 +59,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (window.umami && typeof window.umami.track === 'function') {
       clearInterval(waitForUmami);
       startSectionTracking();
+      // Tagged links (?utm_source=resume, linkedin, ...) also fire an event so Umami goals can count them.
+      const source = (new URLSearchParams(location.search).get('utm_source') || '').trim().slice(0, 30);
+      if (source) window.umami.track('Arrived from ' + source);
     } else if (tries > 30) {
       clearInterval(waitForUmami);
     }

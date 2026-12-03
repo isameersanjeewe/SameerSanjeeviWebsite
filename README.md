@@ -40,4 +40,6 @@ Umami Cloud (free Hobby plan, cookie-free): dashboard at https://cloud.umami.is.
 - Click events come from `data-umami-event` attributes in `index.html` (e.g. "Resume opened", with `from` = nav/hero/contact).
 - Section events fire from `js/script.js` once per section per page view: "Viewed About", "Viewed Experience",
   "Viewed Projects", "Viewed Skills", "Viewed Off-hours", "Viewed Contact". Separate names so funnels and goals can use them.
+- `cv.html` (sameersanjeevi.me/cv) is the link printed in the resume PDF; it redirects to `/?utm_source=resume`.
+  Arrivals with any `utm_source` also fire an "Arrived from <source>" event.
 - Share tagged links (`?utm_source=linkedin`, `resume`, `application`, `github`) to see which channel brings visitors.
