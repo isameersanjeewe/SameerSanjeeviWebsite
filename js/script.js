@@ -36,12 +36,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Analytics (Umami, cookie-free): record which sections a visitor actually scrolls to,
   // once per section per page view. Waits for the Umami script; does nothing if it is blocked.
+  // One event name per section ("Viewed Experience"...) so Umami funnels and goals can target each one.
+  const SECTION_LABELS = {
+    about: 'About', work: 'Experience', projects: 'Projects',
+    skills: 'Skills', personality: 'Off-hours', contact: 'Contact',
+  };
   const startSectionTracking = () => {
     if (!('IntersectionObserver' in window)) return;
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        window.umami.track('Section viewed', { section: entry.target.id });
+        const label = SECTION_LABELS[entry.target.id] || entry.target.id;
+        window.umami.track('Viewed ' + label, { section: entry.target.id });
         observer.unobserve(entry.target);
       });
     }, { threshold: 0.35 });

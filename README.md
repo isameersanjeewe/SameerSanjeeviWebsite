@@ -37,5 +37,6 @@ CNAME                          custom domain
 Umami Cloud (free Hobby plan, cookie-free): dashboard at https://cloud.umami.is.
 - Page views are automatic. The script only counts visits on `sameersanjeevi.me` (`data-domains`).
 - Click events come from `data-umami-event` attributes in `index.html` (e.g. "Resume opened", with `from` = nav/hero/contact).
-- "Section viewed" events (`section` = about, work, projects, skills, personality, contact) fire from `js/script.js`
-  once per section per page view, showing which parts of the page people actually reach.
+- Section events fire from `js/script.js` once per section per page view: "Viewed About", "Viewed Experience",
+  "Viewed Projects", "Viewed Skills", "Viewed Off-hours", "Viewed Contact". Separate names so funnels and goals can use them.
+- Share tagged links (`?utm_source=linkedin`, `resume`, `application`, `github`) to see which channel brings visitors.
