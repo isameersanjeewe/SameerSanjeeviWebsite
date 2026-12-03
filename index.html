@@ -39,6 +39,8 @@
   }
   </script>
   <script>try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}</script>
+  <!-- Owner opt-out: visit /?notrack once to stop counting this browser in Umami, /?track to undo. Runs before Umami loads. -->
+  <script>try{var q=new URLSearchParams(location.search);if(q.has('notrack')){localStorage.setItem('umami.disabled','1');}if(q.has('track')){localStorage.removeItem('umami.disabled');}}catch(e){}</script>
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

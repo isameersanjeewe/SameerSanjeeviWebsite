@@ -35,6 +35,7 @@ CNAME                          custom domain
 
 ## Analytics
 Umami Cloud (free Hobby plan, cookie-free): dashboard at https://cloud.umami.is.
+- Exclude your own browser: open `https://sameersanjeevi.me/?notrack` once (per browser/device). `?track` undoes it.
 - Page views are automatic. The script only counts visits on `sameersanjeevi.me` (`data-domains`).
 - Click events come from `data-umami-event` attributes in `index.html` (e.g. "Resume opened", with `from` = nav/hero/contact).
 - Section events fire from `js/script.js` once per section per page view: "Viewed About", "Viewed Experience",
